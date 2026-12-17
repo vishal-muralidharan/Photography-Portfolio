@@ -65,4 +65,5 @@ Never run `git push` unless the user says to push.
 | `content` | Main page structure and content |
 
 <!-- BEGIN CUSTOM: notes -->
+- Work that comes from an audit or a plan is written as handoff tasks, so that `/execute` and `/review-handoff` can run it. Follow the section "From an audit or a plan" in `.agents/handoff/README.md`, and use `/handoff` to write each task.
 <!-- END CUSTOM: notes -->
