@@ -9,7 +9,7 @@
 
   function collectCandidates(){
     const list = [];
-    AlbumsData.forEach(a=>{
+    AlbumsData.filter(a=> FeatureFlags.isAlbumEnabled(a.id)).forEach(a=>{
       // Collect all images from all albums (excluding cover images)
       const allImages = a.images.filter(img => img && !img.startsWith('cover-'));
       allImages.forEach(f=> list.push(`${a.path}/${f}`));
@@ -53,6 +53,13 @@
     timer = setInterval(()=> swapTo(pick()), 7000);
   }
   function stop(){ if(timer) clearInterval(timer); }
+
+  // The first photo is in the page itself. When its album is off, another one takes its place.
+  if(!FeatureFlags.isAlbumEnabled('andaman')){
+    if(candidates.length) swapTo(pick());
+    else container.style.display = 'none';
+  }
+  if(!candidates.length || !FeatureFlags.isEnabled('heroRotator')) return;
 
   // Kick off and hover-to-advance
   start();

@@ -20,6 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/flags.saved.js"></script>
+  <script src="assets/js/feature-flags.js"></script>
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" integrity="sha384-hlyh3bZtgya52o/xl1sa3jb1Hv8UW8lsNRB1mlJM26/nlx1S1J7zVBZMOjkKl+MU" crossorigin="anonymous" media="print" onload="this.media='all'">
   <meta name="color-scheme" content="dark">
 </head>
@@ -51,21 +53,21 @@
     <section class="section index-albums-section" id="albums" aria-label="Albums">
       <h2 class="albums-heading">Albums</h2>
       <div class="albums-split" style="display: flex; gap: 10px;">
-  <a class="panel" href="assets/pages/kerala.html">
+  <a class="panel" data-flag="albumKerala" href="assets/pages/kerala.html">
     <img src="Photos/Kerala/cover-kerala.jpg" alt="Kerala album cover" loading="eager" decoding="async" />
     <div class="panel-overlay">
       <h3>Kerala</h3>
       <span>Emerald waters</span>
     </div>
   </a>
-  <a class="panel" href="assets/pages/birds.html">
+  <a class="panel" data-flag="albumBirds" href="assets/pages/birds.html">
     <img src="Photos/Birds/cover-birds.jpg" alt="Birds album cover" loading="eager" decoding="async" />
     <div class="panel-overlay">
       <h3>Birds</h3>
       <span>Wings</span>
     </div>
   </a>
-  <a class="panel" href="assets/pages/andaman.html">
+  <a class="panel" data-flag="albumAndaman" href="assets/pages/andaman.html">
     <img src="Photos/Andaman/cover-andaman.jpg" alt="Andaman album cover" loading="eager" decoding="async" />
     <div class="panel-overlay">
       <h3>Andaman</h3>
@@ -74,21 +76,21 @@
   </a>
 </div>
 <div class="albums-split" style="display: flex; gap: 10px; margin-top: 24px;">
-  <a class="panel" href="assets/pages/diwali.html">
+  <a class="panel" data-flag="albumDiwali" href="assets/pages/diwali.html">
     <img src="Photos/Diwali/cover-diwali.jpg" alt="Diwali album cover" loading="eager" decoding="async" />
     <div class="panel-overlay">
       <h3>Diwali</h3>
       <span>Festival glow</span>
     </div>
   </a>
-  <a class="panel" href="assets/pages/landscape.html">
+  <a class="panel" data-flag="albumLandscape" href="assets/pages/landscape.html">
     <img src="Photos/Landscape/cover-landscape.jpg" alt="Landscape album cover" loading="eager" decoding="async" />
     <div class="panel-overlay">
       <h3>Landscape</h3>
       <span>Nature's canvas</span>
     </div>
   </a>
-  <a class="panel" href="assets/pages/goa.html">
+  <a class="panel" data-flag="albumGoa" href="assets/pages/goa.html">
     <img src="Photos/Goa/cover-goa.jpg" alt="Goa album cover" loading="eager" decoding="async" />
     <div class="panel-overlay">
       <h3>Goa</h3>

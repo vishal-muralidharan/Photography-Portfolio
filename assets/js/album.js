@@ -77,6 +77,7 @@
     let currentIndex = 0;
     let lastFocused = null;
     const shots = [];
+    const hasLightbox = FeatureFlags.isEnabled('lightbox');
 
     pages.forEach((set, pageIndex)=>{
       const page = document.createElement('section');
@@ -91,6 +92,7 @@
       wrapper.querySelectorAll('.shot').forEach(fig=> {
         const img = fig.querySelector('img');
         shots.push(img);
+        if(!hasLightbox) return;
         fig.style.cursor = 'zoom-in';
         fig.addEventListener('click', (e)=> {
           e.preventDefault();
@@ -141,7 +143,7 @@
     
     // Add lightbox to hero image as well
     const heroImg = document.querySelector('.album-hero-img img');
-    if(heroImg){
+    if(heroImg && hasLightbox){
       heroImg.style.cursor = 'zoom-in';
       heroImg.addEventListener('click', ()=>{
         open(heroImg);

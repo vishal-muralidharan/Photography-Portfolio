@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/flags.saved.js"></script>
+  <script src="../js/feature-flags.js"></script>
   <link rel="stylesheet" href="../css/album-base.css" />
   <link rel="stylesheet" href="../css/theme-andaman.css" />
   <meta name="color-scheme" content="dark">
@@ -42,7 +44,7 @@
     <div class="container"><span class="credit">© <span id="year"></span> Vishal Muralidharan</span></div>
   </footer>
 
-  <div class="flip-controls">
+  <div class="flip-controls" data-flag="pageArrows">
     <button aria-label="Previous" data-prev><i class="ri-arrow-left-s-line"></i></button>
     <button aria-label="Next" data-next><i class="ri-arrow-right-s-line"></i></button>
   </div>
