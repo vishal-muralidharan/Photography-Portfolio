@@ -70,10 +70,26 @@ Manual verification covers:
 - Feature checks for rotator transitions, split-panel expansion, flipbook pagination, and lightbox zooming
 - Lazy loading attributes on album image tags
 
+## Feature Flags
+
+Albums, the changing photo, full screen photos and the page arrows can be switched on or off without editing code.
+
+- **Change a flag:** open `/admin/` on the live site and sign in with a GitHub token. Make 1 in the [token settings](https://github.com/settings/personal-access-tokens/new), only for this repository, with Contents set to "Read and write". The token is not stored, so a reload signs you out. Each change is a commit on `main`, so pull before you edit the site locally.
+- **Add a flag:** add 1 entry to `assets/js/feature-flags.js`. Mark the parts it hides with `data-flag="yourKey"`, or check it with `FeatureFlags.isEnabled('yourKey')`. The admin page lists it by itself.
+- **Defaults:** when a flag was never saved, the default in that file counts.
+- **Hidden is not secret:** a part that is off stays in the files of the site, and this repository is public.
+
+Run the tests with Node.js 20 or higher:
+
+```bash
+node --test tests/*.test.mjs
+```
+
 ## Project Structure
 
 ```text
 PP/
+├── admin/      # Admin page for the feature flags
 ├── assets/
 │   ├── css/    # Layout, album styles, and theme variables
 │   ├── js/     # Rotator, flipbook viewer, and album data
